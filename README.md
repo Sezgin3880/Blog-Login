@@ -1,41 +1,30 @@
-# Simple Blog with Login System
+# Blog with login (PHP and MySQL)
 
-This is a simple blog application built using PHP and MySQL. It allows users to create, read, update, and delete blog posts. Additionally, it includes a login system implemented with bcrypt for secure password hashing.
+A small blog where users can sign up, log in and manage posts. I made it in 2023 as a school project during my MBO software development programme. It combines my earlier [Login](https://github.com/Sezgin3880/Login) and [Blog](https://github.com/Sezgin3880/Blog) projects.
 
 ## Features
 
-- Create blog posts with a title and description
-- Read blog posts
-- Update blog posts
-- Delete blog posts
-- Responsive design
-- User registration and login system with secure password hashing using bcrypt
+- Sign up and log in. Passwords are hashed with bcrypt (`password_hash` and `password_verify`).
+- The blog page is only visible after logging in.
+- Create, read, edit and delete posts.
+- Log out.
 
-## Requirements
+## Tech
 
-- PHP 7.0 or higher
-- MySQL 5.6 or higher
-- Apache or any web server that supports PHP
+PHP · MySQL (mysqli) · HTML · CSS
 
-## Installation
+## Run it locally
 
-1. Clone the repository: `git clone https://github.com/Sezgin3880/Blog.git`
-2. Import the SQL file `blogs.sql` to create the necessary database and table.
-3. Update the database configuration in `config.php`.
-4. Start your web server and navigate to the directory where you cloned the repository.
+You need PHP 7 or newer and MySQL or MariaDB, for example with XAMPP.
 
-## Usage
+1. Clone the repo into your web server folder:
+   ```bash
+   git clone https://github.com/Sezgin3880/Blog-Login.git
+   ```
+2. Create two databases, `login` and `blog_posts`, and import `login.sql` into both. The login pages use the `users` table in `login`, the blog pages use the `blogs` table in `blog_posts`.
+3. Check the database settings. They are in `config.php` and at the top of the blog pages (default: user `root`, no password).
+4. Go to http://localhost/Blog-Login/ and register an account.
 
-1. Navigate to the index page to view a list of all blog posts.
-2. Click on a blog post title to view the full post.
-3. Click the "New Post" button to create a new blog post.
-4. Click the "Edit" button on a post to edit it.
-5. Click the "Delete" button on a post to delete it.
-6. To access the login and registration features, use the provided login and register links.
-7. On the registration page, enter your desired username, email, and password to create a new account.
-8. Once registered, you can use your credentials to log in on the login page.
-9. After logging in, you can create, edit, and delete blog posts associated with your account.
+## Notes
 
-## License
-
-This project is licensed under the MIT License.
+This was a learning project and isn't meant for production. The database settings are hard-coded, several queries are built directly from user input instead of prepared statements, output isn't escaped, and not every page checks if you're logged in.
